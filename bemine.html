@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+padding:20px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+max-width:750px;
+width:95%;
+box-shadow:0 12px 35px rgba(0,0,0,0.2);
+animation:fadeIn 1.3s ease;
+}
+
+h1{
+color:#ff2d75;
+margin-bottom:25px;
+font-size:38px;
+}
+
+/* BIG MESSAGE TEXT */
+
+p{
+font-size:24px;
+line-height:1.9;
+margin-bottom:24px;
+color:#333;
+}
+
+/* BUTTONS */
+
+button{
+padding:16px 34px;
+border:none;
+border-radius:12px;
+font-size:20px;
+cursor:pointer;
+margin-top:20px;
+background:#ff2d75;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+/* hidden sections */
+
+#messagePage,
+#questionPage{
+display:none;
+}
+
+/* QUESTION PAGE */
+
+#questionPage{
+flex-direction:column;
+align-items:center;
+justify-content:center;
+width:100%;
+height:100vh;
+}
+
+#questionPage h1{
+font-size:48px;
+}
+
+/* WARNING BOX */
+
+.warning{
+margin-top:30px;
+background:#fff3f6;
+border:2px solid #ff2d75;
+padding:22px;
+border-radius:14px;
+font-size:18px;
+max-width:650px;
+}
+
+/* HEARTS */
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:22px;
+color:#ff2d75;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FIRST PAGE -->
+
+<div id="startPage" class="card">
+
+<h1>Hey, here’s to a new beginning ❤️</h1>
+
+<button id="startBtn">Cheers 🥂 Click Me</button>
+
+</div>
+
+<!-- MESSAGE PAGE -->
+
+<div id="messagePage" class="card">
+
+<h1>Something I Want You To Know</h1>
+
+<p>
+When you came into my life, you truly made me one of the happiest people on earth.
+Your presence feels like something special that I didn’t even know I needed until
+you became a part of my days.
+</p>
+
+<p>
+Every conversation, every laugh, and even the smallest moments we share
+mean more to me than I can properly explain.
+Being around you feels comfortable, natural, and genuine in a way that is rare.
+</p>
+
+<p>
+You’ve shown me a side of life that feels lighter and happier.
+And honestly, I just want more moments like that with you —
+more laughs, more memories, more silly little things that make
+ordinary days feel special.
+</p>
+
+<p>
+I’m not trying to rush anything or put pressure on anything.
+All I really want is the chance for us to keep sharing those
+moments together, to keep discovering what makes us smile,
+and to keep enjoying each other's company.
+</p>
+
+<p>
+Because the truth is… I really like the idea of you and me.
+And I’d love to see where this little beginning could go ❤️
+</p>
+
+<button id="continueBtn">Continue</button>
+
+</div>
+
+<!-- QUESTION PAGE -->
+
+<div id="questionPage">
+
+<div class="card">
+
+<h1>Will you be mine? ❤️</h1>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+<div class="warning">
+<strong>Warning:</strong><br><br>
+I'm not asking for a relationship or commitment.  
+Just a promise to do all the fun couply things together.  
+Just you and me — no one in between.  
+Be mine, and I’ll be yours ❤️
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* START BUTTON */
+
+document.getElementById("startBtn").onclick=function(){
+
+document.getElementById("bgMusic").play();
+
+document.getElementById("startPage").style.display="none";
+document.getElementById("messagePage").style.display="block";
+
+}
+
+/* CONTINUE */
+
+document.getElementById("continueBtn").onclick=function(){
+
+document.getElementById("messagePage").style.display="none";
+document.getElementById("questionPage").style.display="flex";
+
+}
+
+/* YES */
+
+document.getElementById("yesBtn").onclick=function(){
+
+window.location.href="https://wa.me/919752619127?text=I%20said%20YES%20❤️";
+
+}
+
+/* NO */
+
+document.getElementById("noBtn").onclick=function(){
+
+window.location.href="https://wa.me/919752619127?text=I%20clicked%20No";
+
+}
+
+/* HEARTS */
+
+function createHeart(){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(18+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
